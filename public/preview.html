@@ -145,3 +145,5 @@ let frames=0,lastFps=performance.now();
 function fpsLoop(now){frames++;if(now-lastFps>=1000){document.getElementById('fps').textContent=frames+' FPS';frames=0;lastFps=now}requestAnimationFrame(fpsLoop)}
 requestAnimationFrame(fpsLoop);
 </script></body></html>
+
+<style>#stage{bottom:26vh;width:min(1140px,93vw)}#welcomeWrap{bottom:17.8vh}#now{min-height:10vh;padding:10px 28px 15px}.armL,.armR,.disc,.eq i{will-change:transform}@media(max-aspect-ratio:1/1){#stage{bottom:32vh}#welcomeWrap{bottom:23vh}}</style>

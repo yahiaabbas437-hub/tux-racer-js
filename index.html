@@ -1,43 +1,35 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tux Racer</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KAQOZA Neon World Racer | سباق كاقوزا العالمي</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070018;font-family:Arial,Tahoma,sans-serif;color:#fff}
+#c{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+.hud{position:fixed;z-index:3;text-shadow:0 2px 8px #000,0 0 18px #a855f7;font-weight:900}
+#brand{top:18px;right:22px;font-size:42px;letter-spacing:1px}#brand small{display:block;font-size:19px;color:#fde68a;letter-spacing:0}
+#stats{top:18px;left:22px;direction:ltr;text-align:left;font-size:34px;background:rgba(10,0,35,.55);border:2px solid #22d3ee;border-radius:18px;padding:10px 16px}
+#fps{color:#4ade80}#speed{color:#fde68a}
+#env{top:118px;right:24px;font-size:28px;background:rgba(10,0,35,.5);border-radius:999px;padding:8px 18px;border:2px solid #f472b6}
+#comment{left:50%;transform:translateX(-50%);bottom:92px;width:min(92vw,980px);text-align:center;font-size:38px;line-height:1.25;background:rgba(5,0,25,.58);border:2px solid #a855f7;border-radius:22px;padding:12px 20px}
+#comment small{display:block;direction:ltr;font-size:24px;color:#bae6fd;margin-top:4px}
+#reply{left:50%;transform:translateX(-50%);bottom:28px;width:min(94vw,1050px);text-align:center;font-size:27px;color:#fef9c3;background:rgba(0,0,0,.45);border-radius:999px;padding:8px 18px}
+#badges{position:fixed;z-index:3;left:22px;bottom:92px;display:flex;gap:10px;font-size:24px;font-weight:900}
+#badges span{background:rgba(10,0,35,.62);border:2px solid #facc15;border-radius:999px;padding:8px 14px;text-shadow:0 2px 8px #000}
+#lic{position:fixed;z-index:3;right:18px;bottom:8px;direction:ltr;font-size:13px;opacity:.85;text-shadow:0 1px 5px #000}
+@media(max-width:700px){#brand{font-size:30px}#stats{font-size:24px}#comment{font-size:28px;bottom:104px}#comment small{font-size:18px}#reply{font-size:21px}#env{font-size:21px;top:96px}#badges{display:none}}
+</style>
 </head>
 <body>
-<div id="game">
-  <canvas id="game-canvas"></canvas>
-
-  <div id="game-time-wrapper" class="hud-text">
-    <img src="assets/hud/time.webp" class="hud-icon" />
-    <span id="game-time-minutes">00</span>:<span id="game-time-seconds"
-  >00</span
-  ><span id="game-time-deciseconds">00</span>
-  </div>
-
-  <div id="game-points-wrapper" class="hud-text">
-    <span id="game-points">000</span>
-    <img src="assets/hud/herring.webp" class="hud-icon" />
-  </div>
-
-  <div id="game-speed-wrapper">
-    <canvas id="game-speed-canvas"></canvas>
-    <span id="game-speed-text" class="hud-text">000</span>
-  </div>
-
-  <canvas id="game-touch-stick-canvas"></canvas>
-</div>
-
-<div id="loading-screen">
-  <div id="loading-screen-content">
-    <img id="loading-screen-image" src="assets/splash.webp">
-    <p class="hud-text">LOADING...</p>
-  </div>
-</div>
-
-<script type="module" src="src/main.ts"></script>
+<canvas id="c" width="960" height="540" aria-label="KAQOZA self-driving neon world racing game"></canvas>
+<div class="hud" id="brand">🏁 KAQOZA<small>سباق النيون العالمي • قيادة ذاتية</small></div>
+<div class="hud" id="stats"><span id="fps">-- FPS</span> • <span id="speed">240 km/h</span><br><span id="pos" style="font-size:22px">P12 • LAP 1</span></div>
+<div class="hud" id="env">🌃 طوكيو النيون</div>
+<div id="badges"><span>🎥 وجه يحيى</span><span>🎧 موسيقى</span></div>
+<div class="hud" id="comment">انطلاقة نارية من كاقوزا!<small>KAQOZA launches into the neon night!</small></div>
+<div class="hud" id="reply">💬 أهلاً بكم! اكتبوا بلدكم في الشات 🌍</div>
+<div id="lic">Original code &amp; art for KAQOZA • MIT • No external assets</div>
+<script type="module" src="/src/kaqoza.js"></script>
 </body>
 </html>
-
-<script>(()=>{const K=(c,t)=>{const e=new KeyboardEvent(t,{key:c.toLowerCase(),code:'Key'+c,bubbles:true});window.dispatchEvent(e);document.dispatchEvent(e)};let n=0;setInterval(()=>{n++;const c=(Math.sin(n*1.7)>0)?'D':'A';K(c,'keydown');setTimeout(()=>K(c,'keyup'),420);if(n%4===0){K('W','keydown');setTimeout(()=>K('W','keyup'),500)}document.querySelectorAll('button').forEach(b=>{if(/practise|bunny|start race|race/i.test(b.textContent))b.click()})},900);setTimeout(()=>location.reload(),80000);let ac;const notes=[523,587,659,784,659,587,523,440];let i=0;const play=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=notes[i++%notes.length];g.gain.value=0.06;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+0.42)}catch(e){}};setInterval(play,450);})();</script>

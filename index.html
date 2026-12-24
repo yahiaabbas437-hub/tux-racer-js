@@ -1,70 +1,103 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KAQOZA | راديو كاقوزا العربي 🎶 رقص كرتوني مرح</title>
-<style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#16052e;font-family:Arial,Tahoma,sans-serif;color:#fff}#c{position:fixed;inset:0;width:100vw;height:100vh;display:block}.hud{position:fixed;z-index:3;text-shadow:0 2px 8px #000,0 0 18px #d946ef;font-weight:900}#brand{top:18px;right:24px;font-size:46px;letter-spacing:1px}#brand small{display:block;font-size:21px;color:#fde68a;letter-spacing:0}#live{top:20px;left:24px;direction:ltr;background:rgba(20,0,40,.62);border:2px solid #f472b6;border-radius:18px;padding:10px 16px;font-size:25px}#fps{color:#4ade80}#sound{color:#fde68a}#welcome{left:50%;transform:translateX(-50%);bottom:86px;width:min(94vw,1050px);text-align:center;font-size:37px;line-height:1.25;background:rgba(25,0,50,.58);border:2px solid #facc15;border-radius:22px;padding:10px 18px}#reply{left:50%;transform:translateX(-50%);bottom:24px;width:min(94vw,1050px);text-align:center;font-size:27px;color:#fef9c3;background:rgba(0,0,0,.48);border-radius:999px;padding:8px 16px}#badges{position:fixed;z-index:3;left:22px;bottom:170px;display:flex;gap:10px;font-size:23px;font-weight:900}#badges span{background:rgba(20,0,40,.66);border:2px solid #facc15;border-radius:999px;padding:8px 14px;text-shadow:0 2px 8px #000}#lic{position:fixed;z-index:3;right:18px;bottom:6px;direction:ltr;font-size:13px;opacity:.9;text-shadow:0 1px 5px #000}@media(max-width:700px){#brand{font-size:30px}#live{font-size:18px}#welcome{font-size:26px;bottom:104px}#reply{font-size:20px}#badges{display:none}}</style></head>
-<body><canvas id="c" aria-label="KAQOZA Arabic radio animated dancers"></canvas>
-<div class="hud" id="brand">📻 KAQOZA<small>راديو كاقوزا العربي • أغاني أصلية مولّدة 🎶</small></div>
-<div class="hud" id="live">● LIVE <span id="fps">-- FPS</span><br><span id="sound">🔊 جارٍ تشغيل الصوت…</span></div>
-<div id="badges"><span>🙂 وجه مرح</span><span>🎧 موسيقى عربية أصلية</span><span>💃 رقص كرتوني محتشم</span></div>
-<div class="hud" id="welcome">🌙 أهلاً وسهلاً بكم في راديو كاقوزا! 🎶</div>
-<div class="hud" id="reply">💬 اكتبوا «سلام» في الشات ونرد عليكم بالعربي ❤️</div>
-<div id="lic">Original generated music &amp; art for KAQOZA • No copyrighted songs • No external assets</div>
+<title>KAQOZA | راديو كاقوزا العربي 🎶</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050816;color:#f8fafc;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+#c{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+.glass{background:rgba(7,13,38,.58);border:1px solid rgba(103,232,249,.32);border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.10);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+header{position:fixed;z-index:4;top:22px;right:28px;left:28px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+#brand{display:flex;align-items:center;gap:14px}
+.mark{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:32px;color:#04111f;background:conic-gradient(from 210deg,#22d3ee,#a78bfa,#f472b6,#facc15,#22d3ee);box-shadow:0 0 34px rgba(34,211,238,.45)}
+h1{margin:0;direction:ltr;text-align:right;font-size:44px;line-height:1;letter-spacing:6px;font-weight:900;background:linear-gradient(90deg,#fff,#67e8f9 55%,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+#brand p{margin:6px 0 0;font-size:20px;font-weight:700;color:#e0e7ff}
+#live{display:flex;align-items:center;gap:10px;padding:11px 17px;border-radius:999px;font-size:17px;font-weight:800;direction:ltr}
+.dot{width:12px;height:12px;border-radius:50%;background:#fb2c4d;box-shadow:0 0 16px #fb2c4d;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.8)}}
+#fps{color:#4ade80}#sound{color:#fde68a;font-size:15px}
+#follow{position:fixed;z-index:4;top:104px;left:28px;padding:10px 18px;border-radius:999px;font-size:19px;font-weight:900;color:#04111f;background:linear-gradient(90deg,#22d3ee,#a78bfa);box-shadow:0 10px 30px rgba(34,211,238,.35)}
+#welcomeCard{position:fixed;z-index:4;left:50%;transform:translateX(-50%);bottom:164px;width:min(92vw,860px);text-align:center;padding:14px 28px 12px}
+#welcome{font-size:clamp(22px,3vw,34px);font-weight:900;line-height:1.3}
+#reply{margin-top:4px;font-size:clamp(16px,2vw,21px);font-weight:700;color:#a5f3fc}
+#now{position:fixed;z-index:4;left:50%;transform:translateX(-50%);bottom:24px;width:min(94vw,920px);display:flex;align-items:center;gap:16px;padding:14px 20px 18px;overflow:hidden}
+.disc{flex:0 0 auto;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:30px;color:#fff;background:conic-gradient(from 0deg,#0e7490,#6d28d9,#db2777,#0e7490);border:3px solid rgba(255,255,255,.35);animation:spin 7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.label{font-size:15px;font-weight:900;color:#67e8f9;letter-spacing:.4px}
+#song{font-size:clamp(21px,2.6vw,29px);font-weight:900;line-height:1.25}
+.sub{font-size:16px;color:#cbd5e1;font-weight:700}
+.eq{margin-inline-start:auto;display:flex;align-items:flex-end;gap:5px;height:38px;direction:ltr}
+.eq i{width:6px;border-radius:99px;background:linear-gradient(#67e8f9,#a78bfa);animation:eq .7s ease-in-out infinite alternate}
+.eq i:nth-child(1){height:45%}.eq i:nth-child(2){height:90%;animation-delay:.15s}.eq i:nth-child(3){height:60%;animation-delay:.3s}.eq i:nth-child(4){height:100%;animation-delay:.45s}.eq i:nth-child(5){height:55%;animation-delay:.6s}
+@keyframes eq{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+#bar{position:absolute;right:0;bottom:0;height:4px;width:100%;background:rgba(255,255,255,.12)}
+#bar i{display:block;height:100%;background:linear-gradient(90deg,#22d3ee,#a78bfa,#f472b6);animation:prog 18s linear infinite;transform-origin:right}
+@keyframes prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:700px){header{top:14px;right:14px;left:14px}h1{font-size:27px;letter-spacing:3px}#brand p{font-size:15px}.mark{width:44px;height:44px;font-size:23px}#live{font-size:13px;padding:8px 11px}#sound{display:none}#follow{top:82px;left:14px;font-size:15px;padding:8px 13px}#welcomeCard{bottom:178px;padding:10px 16px}#now{bottom:14px;gap:11px;padding:11px 14px 15px}.disc{width:48px;height:48px;font-size:23px}.sub{font-size:13px}.eq{display:none}}
+</style></head><body>
+<canvas id="c" aria-label="KAQOZA Arabic radio animated dancers"></canvas>
+<header><div id="brand"><div class="mark">♪</div><div><h1>KAQOZA</h1><p>📻 راديو كاقوزا العربي</p></div></div>
+<div id="live" class="glass"><span class="dot"></span> LIVE <span id="fps">-- FPS</span><span id="sound">🔊 جارٍ تشغيل الصوت…</span></div></header>
+<div id="follow">❤️ تابع KAQOZA</div>
+<div id="welcomeCard" class="glass"><div id="welcome">🌙 أهلاً وسهلاً بكم في راديو كاقوزا</div><div id="reply">اكتبوا «سلام» في الشات ونرد عليكم بالعربي 💬</div></div>
+<div id="now" class="glass"><div class="disc">♪</div><div><div class="label">🎧 الآن يُعزف</div><div id="song">ليالي كاقوزا — مقام حجاز</div><div class="sub">🙂 موسيقى أصلية مولّدة • عود ودربكة • رقص كرتوني محتشم 💃</div></div><div class="eq"><i></i><i></i><i></i><i></i><i></i></div><div id="bar"><i></i></div></div>
 <script>
-const cv=document.getElementById('c'),x=cv.getContext('2d');let W,H,DPR;
-function rs(){DPR=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0)}addEventListener('resize',rs);rs();
-const msgs=['🌙 أهلاً وسهلاً بكم في راديو كاقوزا! 🎶','💃 يلا نرقص على الإيقاع العربي الأصلي! 🥁','🎧 موسيقى مولّدة خصيصاً لكاقوزا — بلا أغاني محمية','❤️ شكراً لحضوركم، وجودكم ينوّر البث!','✨ جولة البحث شغّالة… واستمتعوا بالموسيقى هلق!'];
-const reps=['💬 اكتبوا «سلام» في الشات ونرد عليكم بالعربي ❤️','💬 من وين عم تتابعونا؟ اكتبوا بلدكم 🌍','💬 إذا عجبكم الإيقاع اكتبوا 🎶🎶🎶','💬 أهلاً بكل جديد، نورتونا يا حلوين 🌟','💬 خليكم معنا، البحث مكمل والموسيقى مكملة 🥁'];
-let mi=0;setInterval(()=>{mi=(mi+1)%msgs.length;document.getElementById('welcome').textContent=msgs[mi];document.getElementById('reply').textContent=reps[mi]},6000);
-let AC,master,noiseBuf,step=0,nextT=0,timer=null;const BPM=116,stepDur=60/BPM/2;
+const cv=document.getElementById('c'),x=cv.getContext('2d');let W,H;
+function rs(){const d=Math.min(devicePixelRatio||1,1.25);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)}addEventListener('resize',rs);rs();
+const msgs=[['🌙 أهلاً وسهلاً بكم في راديو كاقوزا','اكتبوا «سلام» في الشات ونرد عليكم بالعربي 💬'],['💃 يلا نرقص على الإيقاع العربي','من وين عم تتابعونا؟ اكتبوا بلدكم 🌍'],['🎶 موسيقى أصلية مولّدة خصيصاً لكاقوزا','إذا عجبكم الإيقاع اكتبوا 🎶🎶🎶'],['❤️ شكراً لحضوركم، وجودكم ينوّر البث','أهلاً بكل جديد، نورتونا 🌟'],['✨ جولة البحث شغّالة… والموسيقى مكملة','خليكم معنا واستمتعوا 🥁']];
+let mi=0;setInterval(()=>{mi=(mi+1)%msgs.length;document.getElementById('welcome').textContent=msgs[mi][0];document.getElementById('reply').textContent=msgs[mi][1]},6000);
+const songs=['ليالي كاقوزا — مقام حجاز','دبكة النيون — عود ودربكة','قهوة وهيل — لحن أصلي مولّد','سلام يا شام — إيقاع بلدي'];let si=0;
+setInterval(()=>{si=(si+1)%songs.length;document.getElementById('song').textContent=songs[si]},18000);
+let AC,master,noiseBuf,step=0,nextT=0;const BPM=116,stepDur=60/BPM/2;
 const scale=[0,1,4,5,7,8,10,12,13,16,17,19];
 const mel=[4,-1,5,4,3,2,3,-1,2,-1,3,2,1,0,1,-1,4,-1,5,6,5,4,3,2,3,-1,2,1,0,-1,1,-1,7,-1,6,5,4,5,3,2,3,-1,2,1,0,1,-1,-1,4,-1,5,4,3,2,1,0,1,-1,0,-1,-1,-1,-1,-1];
 const roots=[50,50,55,57];const mf=m=>440*Math.pow(2,(m-69)/12);
 function audio(){if(AC){AC.resume();return}AC=new(window.AudioContext||window.webkitAudioContext)();const comp=AC.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=6;master=AC.createGain();master.gain.value=.95;master.connect(comp);comp.connect(AC.destination);
 const dl=AC.createDelay(1);dl.delayTime.value=.27;const fb=AC.createGain();fb.gain.value=.24;const wet=AC.createGain();wet.gain.value=.16;master.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(comp);
 noiseBuf=AC.createBuffer(1,AC.sampleRate*.5,AC.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
-nextT=AC.currentTime+.08;timer=setInterval(sched,40);sched();}
+nextT=AC.currentTime+.08;setInterval(sched,40);sched();}
 function pluck(f,t,v){const o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain(),fl=AC.createBiquadFilter();o.type='sawtooth';o.frequency.value=f;o2.type='triangle';o2.frequency.value=f*2;fl.type='lowpass';fl.frequency.setValueAtTime(2600,t);fl.frequency.exponentialRampToValueAtTime(700,t+.35);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.55);o.connect(fl);o2.connect(fl);fl.connect(g);g.connect(master);o.start(t);o2.start(t);o.stop(t+.6);o2.stop(t+.6)}
 function dum(t,v){const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.setValueAtTime(165,t);o.frequency.exponentialRampToValueAtTime(68,t+.18);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.28);o.connect(g);g.connect(master);o.start(t);o.stop(t+.3)}
 function tak(t,v,hp){const s=AC.createBufferSource();s.buffer=noiseBuf;const f=AC.createBiquadFilter();f.type='highpass';f.frequency.value=hp||3200;const g=AC.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.09);s.connect(f);f.connect(g);g.connect(master);s.start(t);s.stop(t+.1)}
 function bass(f,t){const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.30,t);g.gain.exponentialRampToValueAtTime(.0001,t+.42);o.connect(g);g.connect(master);o.start(t);o.stop(t+.45)}
-function sched(){if(!AC)return;while(nextT<AC.currentTime+.18){const s=step%64,bar=Math.floor(s/16),root=roots[bar],t=nextT;
+function sched(){if(!AC)return;while(nextT<AC.currentTime+.18){const s=step%64,root=roots[Math.floor(s/16)],t=nextT;
 if([0,2,8,10].includes(s%16))dum(t,.85);if([6,14].includes(s%16))tak(t,.42,2600);if([4,12].includes(s%16))tak(t,.26,4200);if(s%2===1)tak(t,.07,7000);
 if(s%16===0||s%16===8)bass(mf(root-12),t);if(s%16===10)bass(mf(root-5),t);
 const n=mel[s];if(n>=0)pluck(mf(root+12+scale[n]),t,.20);
 if(s%32===16)pluck(mf(root+19),t,.07);if(s%32===24)pluck(mf(root+24),t,.06);
 step++;nextT+=stepDur}}
-function updSound(){const el=document.getElementById('sound');el.textContent=(AC&&AC.state==='running')?'🔊 الصوت يعمل • Arabic Radio ON':'🔇 اضغط أي مكان لتشغيل الصوت'}
+function updSound(){document.getElementById('sound').textContent=(AC&&AC.state==='running')?'🔊 Arabic Radio ON':'🔇 اضغط لتشغيل الصوت'}
 audio();setInterval(()=>{if(!AC||AC.state!=='running')audio();updSound()},600);
 ['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,()=>{audio();updSound()}));
-const girls=[{p:.16,c:'#e11d63',c2:'#facc15',skin:'#f2c49b',hair:'#3b1d12',ph:0},{p:.33,c:'#0891b2',c2:'#fde68a',skin:'#c68642',hair:'#160b06',ph:1.3},{p:.50,c:'#7c3aed',c2:'#f9a8d4',skin:'#ffdbac',hair:'#5b2c14',ph:2.6},{p:.67,c:'#059669',c2:'#fef08a',skin:'#e0ac69',hair:'#241105',ph:3.9},{p:.84,c:'#ea580c',c2:'#bae6fd',skin:'#f2c49b',hair:'#3b1d12',ph:5.2}];
-function dancer(g,t,beat){const cx=W*g.p,base=H*.80,s=Math.min(W,H)/560*(g.p===.5?1.18:1);const bounce=Math.abs(Math.sin(beat*Math.PI+g.ph))*16*s,sway=Math.sin(beat*Math.PI+g.ph)*10*s;const hipY=base-118*s-bounce,shY=base-205*s-bounce,headY=shY-52*s;
-x.save();x.translate(cx+sway*.35,0);
-x.fillStyle=g.c;x.beginPath();x.moveTo(-34*s,shY+8*s);x.quadraticCurveTo(-58*s,hipY,-72*s+sway,base);x.lineTo(72*s+sway,base);x.quadraticCurveTo(58*s,hipY,34*s,shY+8*s);x.closePath();x.fill();
-x.fillStyle=g.c2;x.fillRect(-38*s,hipY-12*s,76*s,14*s);x.beginPath();x.moveTo(-72*s+sway,base);x.lineTo(72*s+sway,base);x.lineTo(62*s+sway,base-16*s);x.lineTo(-62*s+sway,base-16*s);x.closePath();x.fill();
-for(let i=-2;i<=2;i++){x.fillStyle='rgba(255,255,255,.85)';x.beginPath();x.arc(i*24*s+sway*.7,base-52*s-Math.abs(i)*7*s,4.5*s,0,7);x.fill()}
-const a1=Math.sin(beat*Math.PI*2+g.ph)*.75,a2=Math.sin(beat*Math.PI*2+g.ph+Math.PI)*.75;
-x.strokeStyle=g.c;x.lineCap='round';x.lineWidth=21*s;
-const h1x=-34*s-Math.cos(a1)*62*s,h1y=shY+18*s-Math.sin(a1)*62*s-28*s,h2x=34*s+Math.cos(a2)*62*s,h2y=shY+18*s-Math.sin(a2)*62*s-28*s;
-x.beginPath();x.moveTo(-30*s,shY+14*s);x.quadraticCurveTo(-62*s,shY-8*s,h1x,h1y);x.stroke();x.beginPath();x.moveTo(30*s,shY+14*s);x.quadraticCurveTo(62*s,shY-8*s,h2x,h2y);x.stroke();
-x.fillStyle=g.skin;[[h1x,h1y],[h2x,h2y]].forEach(p=>{x.beginPath();x.arc(p[0],p[1],11*s,0,7);x.fill()});
-x.fillStyle=g.c2;x.beginPath();x.arc(0,headY,43*s,Math.PI*.95,Math.PI*2.05);x.quadraticCurveTo(48*s,headY+44*s,30*s,shY+16*s);x.lineTo(-30*s,shY+16*s);x.quadraticCurveTo(-48*s,headY+44*s,-43*s,headY);x.fill();
-x.fillStyle=g.skin;x.beginPath();x.arc(0,headY+4*s,34*s,0,7);x.fill();
-x.fillStyle=g.hair;x.beginPath();x.arc(0,headY-16*s,34*s,Math.PI,0);x.quadraticCurveTo(20*s,headY-30*s,0,headY-26*s);x.quadraticCurveTo(-20*s,headY-30*s,-34*s,headY-16*s);x.fill();
-x.fillStyle='#241105';x.beginPath();x.arc(-12*s,headY+3*s,3.4*s,0,7);x.arc(12*s,headY+3*s,3.4*s,0,7);x.fill();
-x.strokeStyle='#9a3412';x.lineWidth=3*s;x.beginPath();x.arc(0,headY+10*s,13*s,.15*Math.PI,.85*Math.PI);x.stroke();
-x.fillStyle='rgba(244,114,182,.65)';x.beginPath();x.arc(-20*s,headY+13*s,7*s,0,7);x.arc(20*s,headY+13*s,7*s,0,7);x.fill();
-x.fillStyle=g.c2;x.beginPath();x.arc(0,headY-43*s,10*s,0,7);x.fill();x.restore()}
+const girls=[{p:.20,c:'#be185d',c2:'#f472b6',trim:'#fde68a',skin:'#f2c49b',hair:'#3b1d12',ph:0},{p:.35,c:'#0e7490',c2:'#22d3ee',trim:'#fef3c7',skin:'#c68642',hair:'#160b06',ph:1.3},{p:.50,c:'#6d28d9',c2:'#a78bfa',trim:'#fbcfe8',skin:'#ffdbac',hair:'#5b2c14',ph:2.6},{p:.65,c:'#047857',c2:'#34d399',trim:'#fef08a',skin:'#e0ac69',hair:'#241105',ph:3.9},{p:.80,c:'#b45309',c2:'#f59e0b',trim:'#bae6fd',skin:'#f2c49b',hair:'#3b1d12',ph:5.2}];
+function dancer(g,beat){const base=H*.765,s=Math.min(W,H)/690*(g.p===.5?1.14:1);const bounce=Math.abs(Math.sin(beat*Math.PI+g.ph))*13*s,sway=Math.sin(beat*Math.PI+g.ph)*8*s;const hipY=base-104*s-bounce,shY=base-184*s-bounce,headY=shY-46*s;
+x.save();x.translate(W*g.p+sway*.3,0);
+x.fillStyle='rgba(0,0,0,.35)';x.beginPath();x.ellipse(0,base+8*s,58*s,10*s,0,0,7);x.fill();
+const gr=x.createLinearGradient(0,shY,0,base);gr.addColorStop(0,g.c2);gr.addColorStop(1,g.c);x.fillStyle=gr;x.beginPath();x.moveTo(-29*s,shY+6*s);x.quadraticCurveTo(-46*s,hipY,-60*s+sway,base);x.lineTo(60*s+sway,base);x.quadraticCurveTo(46*s,hipY,29*s,shY+6*s);x.closePath();x.fill();
+x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=2*s;[-24,0,24].forEach(o=>{x.beginPath();x.moveTo(o*.55*s,hipY);x.quadraticCurveTo(o*s,base-42*s,(o+sway*.6)*s,base-4*s);x.stroke()});
+x.fillStyle=g.trim;x.fillRect(-33*s,hipY-10*s,66*s,11*s);x.beginPath();x.moveTo(-60*s+sway,base);x.lineTo(60*s+sway,base);x.lineTo(53*s+sway,base-13*s);x.lineTo(-53*s+sway,base-13*s);x.closePath();x.fill();
+const a1=Math.sin(beat*Math.PI*2+g.ph)*.7,a2=Math.sin(beat*Math.PI*2+g.ph+Math.PI)*.7;
+x.strokeStyle=g.c;x.lineCap='round';x.lineWidth=17*s;
+const h1x=-29*s-Math.cos(a1)*54*s,h1y=shY+14*s-Math.sin(a1)*54*s-24*s,h2x=29*s+Math.cos(a2)*54*s,h2y=shY+14*s-Math.sin(a2)*54*s-24*s;
+x.beginPath();x.moveTo(-26*s,shY+12*s);x.quadraticCurveTo(-54*s,shY-10*s,h1x,h1y);x.stroke();x.beginPath();x.moveTo(26*s,shY+12*s);x.quadraticCurveTo(54*s,shY-10*s,h2x,h2y);x.stroke();
+x.fillStyle=g.skin;[[h1x,h1y],[h2x,h2y]].forEach(p=>{x.beginPath();x.arc(p[0],p[1],9.5*s,0,7);x.fill()});
+x.fillStyle=g.trim;x.beginPath();x.arc(0,headY,38*s,Math.PI*.95,Math.PI*2.05);x.quadraticCurveTo(42*s,headY+40*s,26*s,shY+14*s);x.lineTo(-26*s,shY+14*s);x.quadraticCurveTo(-42*s,headY+40*s,-38*s,headY);x.fill();
+x.fillStyle=g.skin;x.beginPath();x.arc(0,headY+3*s,30*s,0,7);x.fill();
+x.fillStyle=g.hair;x.beginPath();x.arc(0,headY-14*s,30*s,Math.PI,0);x.quadraticCurveTo(17*s,headY-27*s,0,headY-23*s);x.quadraticCurveTo(-17*s,headY-27*s,-30*s,headY-14*s);x.fill();
+x.fillStyle='#241105';x.beginPath();x.arc(-10.5*s,headY+3*s,3*s,0,7);x.arc(10.5*s,headY+3*s,3*s,0,7);x.fill();
+x.strokeStyle='#9a3412';x.lineWidth=2.6*s;x.beginPath();x.arc(0,headY+9*s,11*s,.15*Math.PI,.85*Math.PI);x.stroke();
+x.fillStyle='rgba(244,114,182,.55)';x.beginPath();x.arc(-17*s,headY+11*s,6*s,0,7);x.arc(17*s,headY+11*s,6*s,0,7);x.fill();
+x.fillStyle='#facc15';x.beginPath();x.arc(0,headY-38*s,8*s,0,7);x.fill();x.restore()}
 let frames=0,lastFps=performance.now();
-function draw(now){const t=now/1000,beat=t*BPM/60;const gr=x.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#1e0647');gr.addColorStop(.55,'#4c0519');gr.addColorStop(1,'#16052e');x.fillStyle=gr;x.fillRect(0,0,W,H);
-for(let i=0;i<90;i++){x.fillStyle='rgba(255,255,255,'+(.35+.55*Math.abs(Math.sin(t*1.4+i)))+')';x.fillRect((i*173)%W,(i*97)%(H*.55),2.4,2.4)}
-x.fillStyle='#fde68a';x.beginPath();x.arc(W*.88,H*.16,34,0,7);x.fill();x.fillStyle='#2a075e';x.beginPath();x.arc(W*.88+16,H*.16-8,30,0,7);x.fill();
-x.strokeStyle='rgba(250,204,21,.55)';x.lineWidth=7;for(let i=0;i<5;i++){const ax=W*(.1+i*.2);x.beginPath();x.moveTo(ax-W*.07,H*.82);x.lineTo(ax-W*.07,H*.42);x.quadraticCurveTo(ax,H*.20,ax+W*.07,H*.42);x.lineTo(ax+W*.07,H*.82);x.stroke()}
-for(let i=0;i<3;i++){const sx=W*(.25+i*.25)+Math.sin(t*.9+i*2)*W*.06;x.fillStyle=['rgba(244,114,182,.15)','rgba(250,204,21,.15)','rgba(56,189,248,.15)'][i];x.beginPath();x.moveTo(sx,0);x.lineTo(sx-W*.13,H*.84);x.lineTo(sx+W*.13,H*.84);x.closePath();x.fill()}
-for(let i=0;i<7;i++){const lx=W*(.07+i*.145),ly=H*.13+Math.sin(t*1.6+i)*8;x.strokeStyle='rgba(253,230,138,.7)';x.lineWidth=2;x.beginPath();x.moveTo(lx,0);x.lineTo(lx,ly);x.stroke();x.fillStyle=i%2?'#f59e0b':'#ec4899';x.beginPath();x.ellipse(lx,ly+20,15,22,0,0,7);x.fill();x.fillStyle='#fff7cc';x.beginPath();x.ellipse(lx,ly+20,7,13,0,0,7);x.fill()}
-x.fillStyle='#2e1065';x.beginPath();x.ellipse(W/2,H*.84,W*.52,H*.15,0,0,7);x.fill();x.strokeStyle='#facc15';x.lineWidth=4;x.stroke();
-girls.forEach(g=>dancer(g,t,beat));
-for(let i=0;i<36;i++){const bh=14+Math.abs(Math.sin(beat*Math.PI+i*.55))*46;x.fillStyle=['#f472b6','#facc15','#38bdf8','#4ade80'][i%4];x.fillRect(W*.06+i*(W*.88/36),H*.965-bh,W*.88/36-5,bh)}
-x.font='34px Arial';for(let i=0;i<8;i++){x.fillStyle='rgba(253,230,138,.9)';x.fillText(i%2?'♪':'♫',W*(.08+i*.115)+Math.sin(t+i)*14,H*.34-((t*28+i*47)%(H*.22)))}
+function draw(now){const t=now/1000,beat=t*BPM/60;
+const gr=x.createRadialGradient(W/2,H*.28,80,W/2,H*.55,Math.max(W,H));gr.addColorStop(0,'#2e1065');gr.addColorStop(.48,'#11113d');gr.addColorStop(1,'#050816');x.fillStyle=gr;x.fillRect(0,0,W,H);
+x.save();x.strokeStyle='rgba(103,232,249,.055)';x.lineWidth=1;for(let i=-8;i<26;i++){x.beginPath();x.moveTo(i*86,0);x.lineTo(i*86+H*.45,H);x.stroke();x.beginPath();x.moveTo(i*86,0);x.lineTo(i*86-H*.45,H);x.stroke()}x.restore();
+for(let i=0;i<55;i++){x.fillStyle='rgba(255,255,255,'+(.25+.5*Math.abs(Math.sin(t*1.2+i)))+')';x.beginPath();x.arc((i*197)%W,(i*89)%(H*.5),1.5,0,7);x.fill()}
+x.fillStyle='#fde68a';x.beginPath();x.arc(W*.90,H*.17,27,0,7);x.fill();x.fillStyle='#171244';x.beginPath();x.arc(W*.90+13,H*.17-7,24,0,7);x.fill();
+for(let i=0;i<5;i++){const ax=W*(.14+i*.18),aw=W*.062;x.strokeStyle=i===2?'rgba(250,204,21,.42)':'rgba(103,232,249,.26)';x.lineWidth=i===2?4:3;x.beginPath();x.moveTo(ax-aw,H*.78);x.lineTo(ax-aw,H*.43);x.quadraticCurveTo(ax,H*.22,ax+aw,H*.43);x.lineTo(ax+aw,H*.78);x.stroke()}
+for(let i=0;i<3;i++){const sx=W*(.28+i*.22)+Math.sin(t*.8+i*2)*W*.045;x.fillStyle=['rgba(34,211,238,.10)','rgba(167,139,250,.12)','rgba(244,114,182,.09)'][i];x.beginPath();x.moveTo(sx,0);x.lineTo(sx-W*.11,H*.79);x.lineTo(sx+W*.11,H*.79);x.closePath();x.fill()}
+for(let i=0;i<5;i++){const lx=W*(.10+i*.20),ly=H*.115+Math.sin(t*1.5+i)*6;x.strokeStyle='rgba(253,230,138,.55)';x.lineWidth=1.6;x.beginPath();x.moveTo(lx,0);x.lineTo(lx,ly);x.stroke();x.fillStyle=i%2?'#f59e0b':'#22d3ee';x.beginPath();x.ellipse(lx,ly+16,11,17,0,0,7);x.fill();x.fillStyle='#fff7cc';x.beginPath();x.ellipse(lx,ly+16,5,10,0,0,7);x.fill()}
+const sg=x.createRadialGradient(W/2,H*.79,40,W/2,H*.79,W*.46);sg.addColorStop(0,'rgba(109,40,217,.75)');sg.addColorStop(1,'rgba(5,8,22,0)');x.fillStyle=sg;x.beginPath();x.ellipse(W/2,H*.795,W*.46,H*.105,0,0,7);x.fill();x.strokeStyle='rgba(103,232,249,.45)';x.lineWidth=2.5;x.beginPath();x.ellipse(W/2,H*.795,W*.40,H*.082,0,0,7);x.stroke();
+girls.forEach(g=>dancer(g,beat));
+x.font='26px Arial';for(let i=0;i<4;i++){x.fillStyle='rgba(165,243,252,.75)';x.fillText(i%2?'♪':'♫',W*(.16+i*.22)+Math.sin(t+i)*10,H*.34-((t*20+i*53)%(H*.16)))}
 frames++;if(now-lastFps>=1000){document.getElementById('fps').textContent=frames+' FPS';frames=0;lastFps=now}
 requestAnimationFrame(draw)}requestAnimationFrame(draw);
 </script></body></html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KAQOZA | راديو كاقوزا العربي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--beat:.55s;--gold:#d9b45b;--gold2:#f3dd9a;--ink:#f7f1de}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#05071d;color:var(--ink);font-family:Cairo,Tahoma,sans-serif}
+body{background:radial-gradient(ellipse 90% 62% at 50% 30%,#3b1d6e 0%,#1b1448 44%,#070a2a 72%,#04061a 100%)}
+#bg{position:absolute;inset:0;width:100%;height:100%}
+#frame{position:absolute;inset:14px;border:1px solid rgba(217,180,91,.4);border-radius:26px;pointer-events:none}
+#frame:before{content:"";position:absolute;inset:6px;border:1px solid rgba(217,180,91,.16);border-radius:21px}
+.corner{position:absolute;color:var(--gold);font-size:19px;line-height:1;text-shadow:0 0 12px rgba(217,180,91,.8)}
+header{position:absolute;z-index:5;top:3.2vh;right:3.6vw;left:3.6vw;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+#brand{display:flex;align-items:center;gap:16px}
+.mark{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;font-size:31px;color:var(--gold2);border:1.5px solid rgba(217,180,91,.75);background:radial-gradient(circle at 35% 30%,#4c2a86,#150f3d 72%);box-shadow:0 0 26px rgba(124,77,189,.55),inset 0 0 0 5px rgba(217,180,91,.12)}
+h1{margin:0;direction:ltr;text-align:right;font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,5.6vh,52px);line-height:1;letter-spacing:.34em;font-weight:700;background:linear-gradient(180deg,#fff6d8,#e9c96e 58%,#b98a2e);-webkit-background-clip:text;background-clip:text;color:transparent}
+#brand p{margin:5px 0 0;font-family:Amiri,serif;font-size:clamp(19px,3.3vh,30px);color:#efe3bd;line-height:1.1}
+#liveCol{display:flex;flex-direction:column;align-items:flex-end;gap:10px;direction:ltr}
+#live{display:flex;align-items:center;gap:10px;padding:9px 17px;border-radius:999px;font-size:clamp(13px,2.1vh,18px);font-weight:800;letter-spacing:.12em;background:rgba(8,10,38,.62);border:1px solid rgba(217,180,91,.38)}
+.dot{width:11px;height:11px;border-radius:50%;background:#ff3355;box-shadow:0 0 13px #ff3355;animation:pulse 1.3s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+#fps{color:#7ee2a8;letter-spacing:0}#sound{color:var(--gold2);font-size:.82em;letter-spacing:0;font-family:Cairo,sans-serif}
+#follow{padding:8px 19px;border-radius:999px;font-size:clamp(14px,2.3vh,20px);font-weight:900;color:#241503;background:linear-gradient(180deg,#f6e2a1,#d9b45b);box-shadow:0 8px 24px rgba(217,180,91,.32);direction:rtl}
+#stage{position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:23vh;width:min(1220px,95vw);display:flex;align-items:flex-end;justify-content:center}
+#floor{position:absolute;left:50%;bottom:-3.4vh;transform:translateX(-50%);width:96%;height:10vh;border-radius:50%;background:radial-gradient(ellipse at center,rgba(124,77,189,.5),rgba(20,12,60,.12) 62%,transparent 74%);border:1.5px solid rgba(217,180,91,.42);box-shadow:0 0 0 14px rgba(217,180,91,.05),0 18px 44px rgba(0,0,0,.45)}
+.dancer{flex:0 0 auto;margin:0 -1.1%;animation:bob var(--beat) ease-in-out infinite alternate;transform-origin:50% 100%;will-change:transform}
+.dancer svg{display:block;width:100%;height:auto;overflow:visible}
+@keyframes bob{from{transform:translateY(0) rotate(-.7deg)}to{transform:translateY(-1.5vh) rotate(.7deg)}}
+.armL{transform-box:view-box;transform-origin:78px 128px;animation:waveL calc(var(--beat)*2) ease-in-out infinite alternate}
+.armR{transform-box:view-box;transform-origin:122px 128px;animation:waveR calc(var(--beat)*2) ease-in-out infinite alternate}
+@keyframes waveL{from{transform:rotate(6deg)}to{transform:rotate(-8deg)}}
+@keyframes waveR{from{transform:rotate(-6deg)}to{transform:rotate(8deg)}}
+#welcomeWrap{position:absolute;z-index:5;left:50%;transform:translateX(-50%);bottom:15.2vh;width:min(960px,93vw);display:flex;align-items:center;gap:22px;text-align:center;pointer-events:none}
+.rule{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(217,180,91,.75),transparent)}
+#welcomeBox{transition:opacity .45s ease;min-width:min(640px,76vw)}
+#welcome{margin:0;font-family:Amiri,serif;font-size:clamp(24px,4.4vh,42px);line-height:1.25;color:#fff7e0;text-shadow:0 3px 22px rgba(0,0,0,.75),0 0 34px rgba(124,77,189,.5)}
+#reply{margin:2px 0 0;font-size:clamp(15px,2.5vh,22px);font-weight:800;color:#d8c9f5;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+#now{position:absolute;z-index:6;left:50%;transform:translateX(-50%);bottom:3vh;width:min(940px,94vw);min-height:11vh;display:flex;align-items:center;gap:20px;padding:14px 30px 18px;border-radius:999px;background:linear-gradient(180deg,rgba(24,17,66,.88),rgba(8,9,36,.92));border:1px solid rgba(217,180,91,.5);box-shadow:0 22px 55px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.1);overflow:hidden}
+.disc{flex:0 0 auto;width:clamp(54px,8.4vh,78px);height:clamp(54px,8.4vh,78px);border-radius:50%;display:grid;place-items:center;font-size:29px;color:#2a1a04;background:conic-gradient(from 20deg,#f3dd9a,#b98a2e,#5b2ea6,#d9b45b,#f3dd9a);border:2px solid rgba(243,221,154,.8);box-shadow:0 0 24px rgba(217,180,91,.4);animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.label{font-size:clamp(12px,1.9vh,16px);font-weight:900;color:var(--gold);letter-spacing:.06em}
+#song{font-family:Amiri,serif;font-size:clamp(23px,4vh,38px);font-weight:700;line-height:1.2;color:#fff8e6;white-space:nowrap}
+#lyric{font-size:clamp(14px,2.4vh,21px);font-weight:800;color:#cdbcf2;white-space:nowrap}
+.sub{font-size:clamp(11px,1.8vh,15px);color:#a99cc9;font-weight:700;white-space:nowrap}
+.eq{margin-inline-start:auto;display:flex;align-items:flex-end;gap:5px;height:42px;direction:ltr;flex:0 0 auto}
+.eq i{width:6px;border-radius:99px;background:linear-gradient(180deg,#f3dd9a,#7c4dbd);transform-origin:bottom;animation:eq .62s ease-in-out infinite alternate}
+.eq i:nth-child(1){height:48%}.eq i:nth-child(2){height:92%;animation-delay:.14s}.eq i:nth-child(3){height:64%;animation-delay:.28s}.eq i:nth-child(4){height:100%;animation-delay:.42s}.eq i:nth-child(5){height:56%;animation-delay:.56s}
+@keyframes eq{from{transform:scaleY(.32)}to{transform:scaleY(1)}}
+#bar{position:absolute;right:34px;left:34px;bottom:7px;height:3px;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden}
+#bar i{display:block;height:100%;background:linear-gradient(90deg,#b98a2e,#f3dd9a);transform:scaleX(0);transform-origin:right}
+@media(max-aspect-ratio:1/1){#stage{bottom:31vh;width:108vw}.mark{width:48px;height:48px;font-size:23px}#sound{display:none}#welcomeWrap{bottom:22vh}#now{bottom:2.2vh;border-radius:34px;padding:12px 20px 16px;gap:13px}.eq{display:none}#song,#lyric,.sub{white-space:normal}}
+</style></head><body>
+<svg id="bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><radialGradient id="glow" cx="50%" cy="42%" r="55%"><stop offset="0%" stop-color="#7c4dbd" stop-opacity=".5"/><stop offset="60%" stop-color="#3b1d6e" stop-opacity=".18"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="800" cy="430" rx="760" ry="470" fill="url(#glow)"/>
+<g fill="#fff3cf"><circle cx="140" cy="120" r="2" opacity=".7"/><circle cx="330" cy="80" r="1.6" opacity=".5"/><circle cx="560" cy="140" r="2" opacity=".6"/><circle cx="820" cy="70" r="1.7" opacity=".55"/><circle cx="1060" cy="130" r="2" opacity=".65"/><circle cx="1300" cy="85" r="1.6" opacity=".5"/><circle cx="1470" cy="170" r="2" opacity=".7"/><circle cx="220" cy="300" r="1.5" opacity=".4"/><circle cx="1400" cy="330" r="1.5" opacity=".4"/><circle cx="680" cy="210" r="1.4" opacity=".45"/><circle cx="960" cy="200" r="1.4" opacity=".45"/></g>
+<path d="M800 92 a34 34 0 1 0 22 58 a27 27 0 1 1 -22 -58" fill="#f3dd9a" opacity=".95"/>
+<g fill="none" stroke="#d9b45b"><path d="M430 760 L430 360 Q430 150 800 118 Q1170 150 1170 360 L1170 760" stroke-opacity=".5" stroke-width="2.5"/><path d="M468 760 L468 372 Q468 190 800 156 Q1132 190 1132 372 L1132 760" stroke-opacity=".22" stroke-width="1.5"/><path d="M250 760 L250 430 Q250 290 430 262" stroke-opacity=".25" stroke-width="2"/><path d="M1350 760 L1350 430 Q1350 290 1170 262" stroke-opacity=".25" stroke-width="2"/></g>
+<g stroke="rgba(217,180,91,.55)" stroke-width="1.4"><path d="M300 0 V150"/><path d="M1300 0 V150"/><path d="M520 0 V96"/><path d="M1080 0 V96"/></g>
+<g><ellipse cx="300" cy="176" rx="17" ry="27" fill="#2a1a5e" stroke="#d9b45b" stroke-width="2"/><ellipse cx="300" cy="176" rx="7" ry="15" fill="#f6e2a1"/><ellipse cx="1300" cy="176" rx="17" ry="27" fill="#2a1a5e" stroke="#d9b45b" stroke-width="2"/><ellipse cx="1300" cy="176" rx="7" ry="15" fill="#f6e2a1"/><ellipse cx="520" cy="118" rx="13" ry="21" fill="#2a1a5e" stroke="#d9b45b" stroke-width="2"/><ellipse cx="520" cy="118" rx="5" ry="11" fill="#f6e2a1"/><ellipse cx="1080" cy="118" rx="13" ry="21" fill="#2a1a5e" stroke="#d9b45b" stroke-width="2"/><ellipse cx="1080" cy="118" rx="5" ry="11" fill="#f6e2a1"/></g>
+</svg>
+<div id="frame"><span class="corner" style="top:8px;right:14px">✦</span><span class="corner" style="top:8px;left:14px">✦</span><span class="corner" style="bottom:8px;right:14px">✦</span><span class="corner" style="bottom:8px;left:14px">✦</span></div>
+<header><div id="brand"><div class="mark">☾</div><div><h1>KAQOZA</h1><p>راديو كاقوزا العربي</p></div></div>
+<div id="liveCol"><div id="live"><span class="dot"></span>LIVE <span id="fps">-- FPS</span><span id="sound">جارٍ تشغيل الصوت…</span></div><div id="follow">♥ تابع KAQOZA على Kick</div></div></header>
+<div id="stage"><div id="floor"></div></div>
+<div id="welcomeWrap"><div class="rule"></div><div id="welcomeBox"><h2 id="welcome">أهلاً وسهلاً بكم في راديو كاقوزا</h2><p id="reply">اكتبوا «سلام» في الشات ونردّ عليكم بالعربي</p></div><div class="rule"></div></div>
+<div id="now"><div class="disc">♪</div><div><div class="label">الآن يُغنّى</div><div id="song">يا ليل كاقوزا</div><div id="lyric">يا ليلُ يا ليل، غنِّ معنا</div><div class="sub" id="sub">طرب عربي • غناء وموسيقى أصلية مولّدة خصيصاً لـ KAQOZA</div></div><div class="eq"><i></i><i></i><i></i><i></i><i></i></div><div id="bar"><i id="prog"></i></div></div>
+<script>
+const girls=[
+{d:'#7a1f45',l:'#b04a76',skin:'#f2c49b',w:16.5},
+{d:'#0f5e68',l:'#2b8a94',skin:'#c68642',w:19},
+{d:'#5b2ea6',l:'#8a5fd0',skin:'#ffdbac',w:22},
+{d:'#14634c',l:'#2f9273',skin:'#e0ac69',w:19},
+{d:'#9a5a12',l:'#c98a2e',skin:'#f2c49b',w:16.5}];
+function dancer(g,i){return `<div class="dancer" style="width:${g.w}%;animation-delay:${(-i*.13).toFixed(2)}s"><svg viewBox="0 0 200 356" aria-label="راقصة كرتونية محتشمة">
+<ellipse cx="100" cy="344" rx="62" ry="9" fill="rgba(0,0,0,.4)"/>
+<g class="armL" style="animation-delay:${(-i*.17).toFixed(2)}s"><path d="M78 128 Q38 112 24 66" fill="none" stroke="${g.d}" stroke-width="21" stroke-linecap="round"/><path d="M35 94 Q28 80 25 68" fill="none" stroke="#d9b45b" stroke-width="22" stroke-linecap="round" opacity=".85"/><circle cx="23" cy="58" r="10" fill="${g.skin}"/></g>
+<g class="armR" style="animation-delay:${(-i*.17-.3).toFixed(2)}s"><path d="M122 128 Q162 112 176 66" fill="none" stroke="${g.d}" stroke-width="21" stroke-linecap="round"/><path d="M165 94 Q172 80 175 68" fill="none" stroke="#d9b45b" stroke-width="22" stroke-linecap="round" opacity=".85"/><circle cx="177" cy="58" r="10" fill="${g.skin}"/></g>
+<path d="M100 104 C76 108 68 140 60 192 C52 244 40 300 28 334 L172 334 C160 300 148 244 140 192 C132 140 124 108 100 104 Z" fill="${g.d}"/>
+<path d="M100 118 C88 170 80 252 74 334 L126 334 C120 252 112 170 100 118 Z" fill="${g.l}" opacity=".5"/>
+<path d="M74 196 C66 250 58 296 50 330 M126 196 C134 250 142 296 150 330" fill="none" stroke="rgba(243,221,154,.45)" stroke-width="2.5"/>
+<g fill="#f3dd9a"><circle cx="100" cy="224" r="3.4"/><circle cx="100" cy="254" r="3.4"/><circle cx="100" cy="284" r="3.4"/><circle cx="100" cy="312" r="3.4"/></g>
+<path d="M28 320 Q100 338 172 320 L174 336 Q100 352 26 336 Z" fill="#d9b45b"/>
+<path d="M70 176 Q100 190 130 176 L128 198 Q100 212 72 198 Z" fill="#d9b45b"/><circle cx="100" cy="192" r="7" fill="#5b2ea6" stroke="#f3dd9a" stroke-width="2"/>
+<path d="M76 112 Q100 130 124 112 L120 128 Q100 142 80 128 Z" fill="#d9b45b" opacity=".9"/>
+<path d="M58 74 Q50 138 64 172 L86 162 Q74 112 78 72 Z" fill="${g.l}"/><path d="M142 74 Q150 138 136 172 L114 162 Q126 112 122 72 Z" fill="${g.l}"/>
+<circle cx="100" cy="64" r="41" fill="${g.l}"/><circle cx="100" cy="68" r="28" fill="${g.skin}"/>
+<path d="M72 62 Q76 38 100 37 Q124 38 128 62 Q114 48 100 49 Q86 48 72 62 Z" fill="#2a1608"/>
+<path d="M70 52 Q100 30 130 52" fill="none" stroke="#d9b45b" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="38" r="6" fill="#d9b45b"/><circle cx="100" cy="38" r="2.6" fill="#7c2d5e"/>
+<circle cx="89" cy="68" r="3" fill="#241105"/><circle cx="111" cy="68" r="3" fill="#241105"/>
+<path d="M82 60 Q89 56 96 60 M104 60 Q111 56 118 60" fill="none" stroke="#5b3413" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M90 80 Q100 89 110 80" fill="none" stroke="#9a3412" stroke-width="3" stroke-linecap="round"/>
+<circle cx="80" cy="78" r="6" fill="rgba(244,114,182,.5)"/><circle cx="120" cy="78" r="6" fill="rgba(244,114,182,.5)"/>
+<circle cx="70" cy="86" r="3.4" fill="#f3dd9a"/><circle cx="130" cy="86" r="3.4" fill="#f3dd9a"/>
+</svg></div>`}
+document.getElementById('stage').insertAdjacentHTML('beforeend',girls.map(dancer).join(''));
+const msgs=[['أهلاً وسهلاً بكم في راديو كاقوزا','اكتبوا «سلام» في الشات ونردّ عليكم بالعربي'],['يلا نرقص على الإيقاع العربي','من وين عم تتابعونا؟ اكتبوا بلدكم'],['أغانٍ عربية أصلية تُغنّى لكم الآن','إذا عجبكم الإيقاع اكتبوا ♪ ♪ ♪'],['شكراً لحضوركم، وجودكم ينوّر البث','أهلاً بكلّ جديد، نوّرتونا'],['خليكم معنا… والموسيقى مكمّلة','اطلبوا أغنيتكم من قائمة كاقوزا في الشات']];
+let mi=0;const wb=document.getElementById('welcomeBox');
+setInterval(()=>{wb.style.opacity=0;setTimeout(()=>{mi=(mi+1)%msgs.length;document.getElementById('welcome').textContent=msgs[mi][0];document.getElementById('reply').textContent=msgs[mi][1];wb.style.opacity=1},460)},7000);
+const songs=[
+{title:'يا ليل كاقوزا',style:'طرب عربي • مقام حجاز',bpm:90,root:57,scale:[0,1,4,5,7,8,11,12,13,16],perc:'tarab',vol:.2,
+lyr:['يا ليلُ يا ليل، غنِّ معنا','نورُ القمرِ يرافقُ خطانا','يا قلبُ لا تحزنْ، فالصبحُ قريب','سلامٌ على الشامِ وأهلِ الحبيب'],
+mel:[[4,3],[5,1],[4,2],[3,2],[2,3],[3,1],[4,4],[7,3],[6,1],[5,2],[4,2],[5,3],[4,1],[3,4],[2,2],[3,2],[4,3],[5,1],[6,2],[5,2],[4,4],[3,2],[2,2],[1,2],[2,2],[0,6],[-1,2]]},
+{title:'دبكة النجوم',style:'دبكة شامية • إيقاع راقص',bpm:134,root:50,scale:[0,2,3,5,7,8,11,12,14,15],perc:'dabke',vol:.16,
+lyr:['يلا يا نجوم، دبكة وغنّوا','خطوة بخطوة، والفرح منّا','ارفع إيدك وصفّق معنا','كاقوزا يجمعنا ويفرّحنا'],
+mel:[[4,1],[4,1],[5,1],[4,1],[3,1],[2,1],[3,2],[4,2],[2,2],[0,2],[-1,2],[4,1],[4,1],[5,1],[4,1],[6,1],[5,1],[4,2],[3,2],[2,4],[-1,2],[7,1],[6,1],[5,1],[4,1],[5,1],[4,1],[3,2],[4,2],[2,2],[3,2],[-1,2],[3,1],[2,1],[1,1],[2,1],[0,6],[-1,6]]},
+{title:'قهوة وهيل',style:'بوب عربي • لحن أصلي',bpm:116,root:53,scale:[0,2,4,5,7,9,11,12,14,16],perc:'pop',vol:.17,
+lyr:['قهوة وهيل وضحكة حلوة','صباحُنا نورٌ وقلوبُنا غنوة','يا حبيبي تعالَ نغنّي','على إيقاعِ الحبِّ نمضي'],
+mel:[[2,2],[4,2],[5,2],[4,2],[7,2],[5,2],[4,4],[5,2],[7,2],[8,2],[7,2],[5,3],[4,1],[2,4],[4,2],[5,2],[7,2],[8,2],[7,2],[5,2],[4,4],[3,2],[2,2],[1,2],[2,2],[0,6],[-1,2]]},
+{title:'سلام يا شام',style:'بلدي عربي • مقام كرد',bpm:104,root:55,scale:[0,1,3,5,7,8,10,12,13,15],perc:'baladi',vol:.18,
+lyr:['سلامٌ يا شامُ، سلامٌ يا دار','ياسمينُكِ يفتحُ ألفَ نهار','غنّي يا حارة، غنّي يا جار','كاقوزا صوتُ الفرحِ في الدار'],
+mel:[[4,3],[3,1],[2,2],[3,2],[4,3],[5,1],[4,4],[6,3],[5,1],[4,2],[3,2],[2,3],[3,1],[2,4],[1,2],[2,2],[3,3],[4,1],[5,2],[4,2],[3,4],[2,2],[1,2],[2,2],[0,2],[0,6],[-1,2]]}];
+songs.forEach(s=>{s.notes={};let p=0;s.mel.forEach(n=>{if(n[0]>=0)s.notes[p]=n;p+=n[1]});s.steps=p});
+let si=Math.floor(Date.now()/60000)%songs.length,AC,master,noiseBuf,step=0,nextT=0,prevF=0,progAnim=null;
+const mf=m=>440*Math.pow(2,(m-69)/12),song=()=>songs[si];
+function showSong(){const s=song();document.getElementById('song').textContent=s.title;document.getElementById('sub').textContent=s.style+' • غناء وموسيقى أصلية مولّدة خصيصاً لـ KAQOZA';document.documentElement.style.setProperty('--beat',(60/s.bpm)+'s');const bar=document.getElementById('prog');if(progAnim)progAnim.cancel();progAnim=bar.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:s.steps*2*30000/s.bpm,fill:'forwards'})}
+function audio(){if(AC){AC.resume();return}AC=new(window.AudioContext||window.webkitAudioContext)();const comp=AC.createDynamicsCompressor();comp.threshold.value=-15;comp.ratio.value=6;master=AC.createGain();master.gain.value=.92;master.connect(comp);comp.connect(AC.destination);
+const dl=AC.createDelay(1);dl.delayTime.value=.26;const fb=AC.createGain();fb.gain.value=.22;const wet=AC.createGain();wet.gain.value=.13;master.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(comp);
+noiseBuf=AC.createBuffer(1,AC.sampleRate*.5,AC.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+nextT=AC.currentTime+.08;setInterval(sched,40);sched()}
+function sing(f,t,dur,v){const o=AC.createOscillator(),g=AC.createGain();o.type='sawtooth';if(prevF&&t-prevT<1.2){o.frequency.setValueAtTime(prevF,t);o.frequency.exponentialRampToValueAtTime(f,t+.09)}else o.frequency.setValueAtTime(f,t);
+const vib=AC.createOscillator(),vg=AC.createGain();vib.frequency.value=5.4;vg.gain.setValueAtTime(0,t);vg.gain.linearRampToValueAtTime(f*.007,t+Math.min(.5,dur));vib.connect(vg);vg.connect(o.frequency);
+const f1=AC.createBiquadFilter(),f2=AC.createBiquadFilter(),lp=AC.createBiquadFilter();f1.type='bandpass';f1.frequency.value=730;f1.Q.value=1.1;f2.type='bandpass';f2.frequency.value=1090;f2.Q.value=2.2;lp.type='lowpass';lp.frequency.value=3400;
+const g1=AC.createGain(),g2=AC.createGain();g1.gain.value=.9;g2.gain.value=.55;o.connect(f1);o.connect(f2);f1.connect(g1);f2.connect(g2);g1.connect(lp);g2.connect(lp);lp.connect(g);g.connect(master);
+g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.07);g.gain.setValueAtTime(v,Math.max(t+.07,t+dur-.13));g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+o.start(t);vib.start(t);o.stop(t+dur+.05);vib.stop(t+dur+.05);prevF=f;prevT=t+dur}
+let prevT=0;
+function pluck(f,t,v){const o=AC.createOscillator(),g=AC.createGain(),fl=AC.createBiquadFilter();o.type='triangle';o.frequency.value=f;fl.type='lowpass';fl.frequency.value=2400;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.5);o.connect(fl);fl.connect(g);g.connect(master);o.start(t);o.stop(t+.55)}
+function dum(t,v){const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.setValueAtTime(158,t);o.frequency.exponentialRampToValueAtTime(66,t+.17);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.27);o.connect(g);g.connect(master);o.start(t);o.stop(t+.3)}
+function tak(t,v){const s=AC.createBufferSource();s.buffer=noiseBuf;const f=AC.createBiquadFilter();f.type='highpass';f.frequency.value=3400;const g=AC.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.08);s.connect(f);f.connect(g);g.connect(master);s.start(t);s.stop(t+.1)}
+function pad(f,t,dur){[0,7].forEach(iv=>{const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=mf(f+iv);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.028,t+.5);g.gain.linearRampToValueAtTime(0,t+dur);o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.05)})}
+const percs={tarab:{dum:[0,8],tak:[6,14],dv:.42,tv:.13},dabke:{dum:[0,3,6,8,11,14],tak:[4,12],dv:.55,tv:.16},pop:{dum:[0,8,10],tak:[4,12],dv:.5,tv:.18},baladi:{dum:[0,2,8,10],tak:[6,14],dv:.52,tv:.15}};
+function sched(){if(!AC)return;while(nextT<AC.currentTime+.2){const s=song(),total=s.steps*2,ss=step%total,ms=ss%s.steps,bar=ms%16,t=nextT,sd=30/s.bpm;
+if(ss===0&&step>0){si=(si+1)%songs.length;showSong();continue}
+if(ms%16===0){document.getElementById('lyric').textContent=s.lyr[Math.floor(ms/16)%4];pad(s.root-12,t,sd*16)}
+const p=percs[s.perc];if(p.dum.includes(bar))dum(t,p.dv);if(p.tak.includes(bar))tak(t,p.tv);if(bar%2===1)tak(t,.035);
+if(bar===0||bar===8)pluck(mf(s.root-12),t,.16);if(bar===10)pluck(mf(s.root-5),t,.11);
+const n=s.notes[ms];if(n){const f=mf(s.root+12+s.scale[n[0]]);sing(f,t,Math.max(.16,n[1]*sd-.03),s.vol);pluck(f,t,.04);if(ss>=s.steps)pluck(f*1.5,t,.025)}
+step++;nextT+=sd}}
+function updSound(){document.getElementById('sound').textContent=(AC&&AC.state==='running')?'الصوت يعمل':'اضغط لتشغيل الصوت'}
+showSong();audio();setInterval(()=>{if(!AC||AC.state!=='running')audio();updSound()},700);
+['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,()=>{audio();updSound()}));
+let frames=0,lastFps=performance.now();
+function fpsLoop(now){frames++;if(now-lastFps>=1000){document.getElementById('fps').textContent=frames+' FPS';frames=0;lastFps=now}requestAnimationFrame(fpsLoop)}
+requestAnimationFrame(fpsLoop);
+</script></body></html>

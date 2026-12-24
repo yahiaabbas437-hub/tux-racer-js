@@ -39,3 +39,5 @@
 <script type="module" src="src/main.ts"></script>
 </body>
 </html>
+
+<script>(()=>{const K=(c,t)=>{const e=new KeyboardEvent(t,{key:c.toLowerCase(),code:'Key'+c,bubbles:true});window.dispatchEvent(e);document.dispatchEvent(e)};let n=0;setInterval(()=>{n++;const c=(Math.sin(n*1.7)>0)?'D':'A';K(c,'keydown');setTimeout(()=>K(c,'keyup'),420);if(n%4===0){K('W','keydown');setTimeout(()=>K('W','keyup'),500)}document.querySelectorAll('button').forEach(b=>{if(/practise|bunny|start race|race/i.test(b.textContent))b.click()})},900);setTimeout(()=>location.reload(),80000);let ac;const notes=[523,587,659,784,659,587,523,440];let i=0;const play=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=notes[i++%notes.length];g.gain.value=0.06;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+0.42)}catch(e){}};setInterval(play,450);})();</script>

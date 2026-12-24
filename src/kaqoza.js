@@ -47,11 +47,11 @@ trap(c0,w0,y0,c1,w1,y1,alt?env.road:env.road2);
 if(alt){for(const lane of[-.25,0,.25])trap(c0+lane*w0,Math.max(2,w0*.018),y0,c1+lane*w1,Math.max(3,w1*.018),y1,lane===0?'#fef08a':'#e0f2fe')}
 if(t1>.16&&((i+phase)%7===0)){for(const s of[-1,1]){const px=c1+s*w1*.66,ph=105*t1;g.fillStyle=s<0?env.edge:env.edge2;g.shadowColor=g.fillStyle;g.shadowBlur=12;g.fillRect(px-3*t1,y1-ph,6*t1,ph);g.beginPath();g.arc(px,y1-ph,9*t1,0,7);g.fill();g.shadowBlur=0}}}
 rivals.sort((a,b)=>b.z-a.z);
-for(const r of rivals){r.z-=dt*.16*r.sp*(0.75+boost*.55);if(r.z<-.04){r.z=1+Math.random()*.35;r.lane=[-.55,0,.55][Math.floor(Math.random()*3)];overtakes++}
+for(const r of rivals){r.z-=dt*.16*r.sp*(0.75+boost*.55);if(r.z<.06){r.z=1+Math.random()*.35;r.lane=[-.55,0,.55][Math.floor(Math.random()*3)];overtakes++}
 const t=1-Math.max(0,r.z);if(t>0&&t<1){const y=HOR+(H-HOR)*Math.pow(t,2.05),x=roadC(t,time)+r.lane*roadW(t)*.34,w=14+205*Math.pow(t,2.35);car(x,y-w*.10,w,r.col,false,Math.sin(time*2+r.lane*5)*.02,0)}}
 g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=3;for(let i=0;i<18;i++){const yy=(i*67+dist*2.2)%H,xx=(i*211)%W,len=28+(i%5)*14;g.beginPath();g.moveTo(xx,yy);g.lineTo(xx-len,yy+8);g.stroke()}
-const px=W/2+Math.sin(time*.55)*150+Math.sin(time*1.65)*24,py=H-72+Math.sin(time*9)*3;
-car(px,py,318,'#7c3aed',true,Math.cos(time*.55)*.055,.55+.45*Math.sin(time*17));
+const px=W/2+Math.sin(time*.55)*150+Math.sin(time*1.65)*24,py=H-138+Math.sin(time*9)*3;
+car(px,py,268,'#7c3aed',true,Math.cos(time*.55)*.055,.55+.45*Math.sin(time*17));
 frames++;if(now-fpsT>=1000){fps=frames;frames=0;fpsT=now}
 if(now-hudT>240){hudT=now;el('fps').textContent=fps+' FPS';el('speed').textContent=kmh+' km/h';el('pos').textContent='P'+Math.max(1,12-(overtakes%12))+' • LAP '+(1+Math.floor(time/45))+' • OVERTAKES '+overtakes;el('env').textContent=env.name;const cm=comments[Math.floor(time/4)%comments.length];el('comment').innerHTML=cm[0]+'<small>'+cm[1]+'</small>';el('reply').textContent=replies[Math.floor(time/7)%replies.length]}}
 draw(performance.now());

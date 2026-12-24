@@ -8,7 +8,7 @@ const envs=[
 {name:'🌊 ساحل المحيط • OCEAN COAST',sky:['#082f49','#0369a1','#38bdf8'],sun:'#fef08a',ground:'#0e7490',road:'#1f2937',road2:'#283548',edge:'#fde047',edge2:'#34d399',mtn:'#155e75'}];
 const comments=[['انطلاقة نارية من كاقوزا!','KAQOZA launches into the neon night!'],['تجاوز رائع على المنعطف!','What an overtake through the corner!'],['السرعة ترتفع والجمهور يشتعل!','The speed climbs and the crowd goes wild!'],['من مدينة إلى مدينة حول العالم!','City to city, racing around the world!'],['قيادة ذاتية ناعمة بلا توقف!','Smooth self-driving, non-stop action!'],['النيون يلمع وكاقوزا في الصدارة!','Neon lights, KAQOZA in front!']];
 const replies=['💬 أهلاً بكم! اكتبوا بلدكم في الشات 🌍','💬 الشات للتعليق فقط، والسيارة تقود نفسها 🚗✨','💬 من أي مدينة تتابعوننا الليلة؟','💬 شكراً لدعمكم يا أبطال كاقوزا ❤️','💬 اكتبوا: كاقوزا! إذا أعجبكم السباق 🏁','💬 الصوت والموسيقى معنا، والحماس عليكم 🎧🔥'];
-const rivals=[];for(let i=0;i<9;i++)rivals.push({z:.15+i*.11,lane:[-.55,0,.55][i%3],col:['#ef4444','#f59e0b','#22c55e','#3b82f6','#e879f9','#f8fafc'][i%6],sp:.75+((i*37)%40)/100});
+const rivals=[];for(let i=0;i<9;i++)rivals.push({z:.38+i*.09,lane:[-.55,0,.55][i%3],col:['#ef4444','#f59e0b','#22c55e','#3b82f6','#e879f9','#f8fafc'][i%6],sp:.75+((i*37)%40)/100});
 const stars=[];for(let i=0;i<110;i++)stars.push([(i*173)%W,(i*97)%185,1+(i%3)]);
 let start=performance.now(),last=start,dist=0,frames=0,fps=60,fpsT=start,overtakes=0,hudT=0;
 function rr(x,y,w,h,r){r=Math.min(r,w/2,h/2);g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
@@ -23,7 +23,7 @@ g.fillStyle=col;rr(-w/2,-h*.38,w,h*.78,w*.13);g.fill();
 g.fillStyle='rgba(255,255,255,.28)';rr(-w*.46,-h*.38,w*.92,h*.16,w*.08);g.fill();
 g.fillStyle='#111827';rr(-w*.34,-h*.72,w*.68,h*.48,w*.12);g.fill();
 g.fillStyle='#7dd3fc';rr(-w*.28,-h*.66,w*.56,h*.30,w*.08);g.fill();
-g.fillStyle='#0f172a';rr(-w*.55,-h*.78,w*1.10,h*.13,w*.05);g.fill();
+g.fillStyle='#0f172a';rr(-w*.46,-h*.70,w*.92,h*.13,w*.05);g.fill();
 g.fillStyle=col;for(const s of[-1,1]){g.fillRect(s*w*.36-w*.035,-h*.66,w*.07,h*.30)}
 g.fillStyle='#fff';g.font='900 '+Math.max(9,w*.13)+'px Arial';g.textAlign='center';if(player)g.fillText('KAQOZA',0,h*.10);
 g.fillStyle='#ff1744';g.shadowColor='#ff1744';g.shadowBlur=player?22:8;for(const s of[-1,1]){rr(s*w*.38-w*.15,-h*.12,w*.30,h*.13,w*.05);g.fill()}g.shadowBlur=0;
@@ -48,7 +48,7 @@ if(alt){for(const lane of[-.25,0,.25])trap(c0+lane*w0,Math.max(2,w0*.018),y0,c1+
 if(t1>.16&&((i+phase)%7===0)){for(const s of[-1,1]){const px=c1+s*w1*.66,ph=105*t1;g.fillStyle=s<0?env.edge:env.edge2;g.shadowColor=g.fillStyle;g.shadowBlur=12;g.fillRect(px-3*t1,y1-ph,6*t1,ph);g.beginPath();g.arc(px,y1-ph,9*t1,0,7);g.fill();g.shadowBlur=0}}}
 rivals.sort((a,b)=>b.z-a.z);
 for(const r of rivals){r.z-=dt*.16*r.sp*(0.75+boost*.55);if(r.z<.06){r.z=1+Math.random()*.35;r.lane=[-.55,0,.55][Math.floor(Math.random()*3)];overtakes++}
-const t=1-Math.max(0,r.z);if(t>0&&t<1){const y=HOR+(H-HOR)*Math.pow(t,2.05),x=roadC(t,time)+r.lane*roadW(t)*.34,w=14+205*Math.pow(t,2.35);car(x,y-w*.10,w,r.col,false,Math.sin(time*2+r.lane*5)*.02,0)}}
+const t=1-Math.max(0,r.z);if(t>0&&t<1){const y=HOR+(H-HOR)*Math.pow(t,2.05),x=roadC(t,time)+r.lane*roadW(t)*.34,w=12+165*Math.pow(t,2.35);car(x,y-w*.10,w,r.col,false,Math.sin(time*2+r.lane*5)*.02,0)}}
 g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=3;for(let i=0;i<18;i++){const yy=(i*67+dist*2.2)%H,xx=(i*211)%W,len=28+(i%5)*14;g.beginPath();g.moveTo(xx,yy);g.lineTo(xx-len,yy+8);g.stroke()}
 const px=W/2+Math.sin(time*.55)*150+Math.sin(time*1.65)*24,py=H-138+Math.sin(time*9)*3;
 car(px,py,268,'#7c3aed',true,Math.cos(time*.55)*.055,.55+.45*Math.sin(time*17));
